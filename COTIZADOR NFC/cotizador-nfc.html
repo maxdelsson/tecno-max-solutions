@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cotizador NFC + QR · Tecno Max Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --surface: #efece4;
+      --ink: #141518;
+      --muted: #52555e;
+      --accent: #0f172a;
+      --blue: #1d4ed8;
+      --border: rgba(20, 21, 24, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 24px 16px 38px;
+      line-height: 1.5;
+    }
+    .app {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(20, 21, 24, 0.04);
+    }
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .logo-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #14161a;
+      border: 2px solid rgba(15, 23, 42, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(20, 21, 24, 0.10), 0 0 0 4px rgba(239, 236, 228, 0.9);
+    }
+    .logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transform: scale(1.55);
+      -webkit-mask-image: radial-gradient(circle, #000 56%, rgba(0, 0, 0, 0.55) 72%, transparent 88%);
+      mask-image: radial-gradient(circle, #000 56%, rgba(0, 0, 0, 0.55) 72%, transparent 88%);
+    }
+    .brand-tag {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.6rem;
+      line-height: 1.15;
+    }
+    .sub { color: var(--muted); font-size: 0.92rem; }
+    .included-pill {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1e40af;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid #bfdbfe;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+    .tiers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    @media (max-width: 520px) {
+      .tiers { grid-template-columns: 1fr; }
+    }
+    .tier {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+    }
+    .tier strong { display: block; font-size: 0.85rem; }
+    .tier span { color: var(--muted); }
+    .checks {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .check-left { display: flex; align-items: center; gap: 10px; }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (min-width: 600px) {
+      .actions { grid-template-columns: 1fr 1fr 1.3fr; }
+    }
+    .btn-wa, .btn-pdf, .btn-clear {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-wa {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-wa:hover { background: #1e293b; }
+    .btn-pdf {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-pdf:hover { background: #e5e0d5; }
+    .btn-clear {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .btn-clear:hover {
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .foot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding-top: 4px;
+      text-align: center;
+      flex-wrap: wrap;
+    }
+    .foot img {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      object-fit: contain;
+      background: #14161a;
+      padding: 3px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .box {
+        box-shadow: none;
+        border: 1px solid #d1d5db;
+      }
+      .actions, .tiers {
+        display: none !important;
+      }
+      input[type="text"], input[type="number"] {
+        border: none;
+        background: transparent;
+        padding: 0;
+        font-weight: 600;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="box">
+      <div class="header-brand">
+        <div class="logo-badge">
+          <img
+            src="logo-tecno.png"
+            alt="Logo Tecno Max Solutions"
+            onerror="if(!this.dataset.f){this.dataset.f='1';this.src='logo-tecno.jpg';}else if(this.dataset.f==='1'){this.dataset.f='2';this.src='icono-tecno.png';}"
+          />
+        </div>
+        <div>
+          <div class="brand-tag">Tecno Max Solutions · Presupuesto</div>
+          <h1>Cotizador NFC + QR</h1>
+        </div>
+      </div>
+      <p class="sub">Calcula pedidos individuales o packs por lotes al instante.</p>
+      <div class="included-pill">✓ Incluye hablador NFC + QR + Micrositio básico con WhatsApp</div>
+
+      <div class="grid grid-2">
+        <div>
+          <label for="cliente">Nombre del cliente / negocio / iglesia</label>
+          <input id="cliente" type="text" placeholder="Ej. Tecno Max Solutions" />
+        </div>
+        <div>
+          <label for="cantidad">Cantidad de unidades NFC + QR</label>
+          <input id="cantidad" type="number" min="1" value="1" />
+        </div>
+      </div>
+
+      <div class="tiers">
+        <div class="tier">
+          <strong>Individual (1–4)</strong>
+          <span>$18 c/u · Todo incluido</span>
+        </div>
+        <div class="tier">
+          <strong>Pack emprendedor (5–14)</strong>
+          <span>$16 c/u · Todo incluido</span>
+        </div>
+        <div class="tier">
+          <strong>Lote / Pack (15+)</strong>
+          <span>$14 c/u · Todo incluido</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <label>Servicios y extras opcionales</label>
+      <div class="checks">
+        <label class="check-row">
+          <span class="check-left">
+            <input type="checkbox" class="extra" data-name="Gestión de enlaces actualizables (hasta 6 meses · máx. 5 cambios)" data-price="8" />
+            <span>Gestión de enlaces actualizables (hasta 6 meses · máx. 5 cambios)</span>
+          </span>
+          <strong>$8</strong>
+        </label>
+
+        <label class="check-row">
+          <span class="check-left">
+            <input type="checkbox" class="extra" data-name="Diseño de QR personalizado" data-price="3" />
+            <span>Diseño de QR personalizado</span>
+          </span>
+          <strong>$3</strong>
+        </label>
+
+        <label class="check-row">
+          <span class="check-left">
+            <input type="checkbox" class="extra" data-name="Diseño de logo" data-price="10" />
+            <span>Diseño de logo</span>
+          </span>
+          <strong>$10</strong>
+        </label>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="summary-line">
+        <span>Incluye por unidad:</span>
+        <strong>NFC + QR + Micrositio WhatsApp</strong>
+      </div>
+      <div class="summary-line">
+        <span>Tramo aplicado:</span>
+        <strong id="tramoTexto">Individual (1–4 und.)</strong>
+      </div>
+      <div class="summary-line">
+        <span>Precio unitario NFC + QR:</span>
+        <strong id="precioUnitTexto">$18.00</strong>
+      </div>
+      <div class="summary-line">
+        <span>Subtotal unidades:</span>
+        <strong id="subtotalUnidadesTexto">1 × $18.00 = $18.00</strong>
+      </div>
+      <div class="summary-line">
+        <span>Extras seleccionados:</span>
+        <strong id="extrasTexto">$0.00</strong>
+      </div>
+      <div class="summary-total">
+        <span>Total estimado</span>
+        <span id="totalTexto">$18.00</span>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="btnLimpiar" class="btn-clear">
+          Limpiar todo
+        </button>
+        <button type="button" id="btnPDF" class="btn-pdf">
+          Generar / Guardar PDF
+        </button>
+        <a id="btnWhatsApp" class="btn-wa" href="#" target="_blank" rel="noopener noreferrer">
+          Enviar por WhatsApp →
+        </a>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <img
+        src="icono-tecno.png"
+        alt="Icono Tecno Max Solutions"
+        onerror="if(!this.dataset.f){this.dataset.f='1';this.src='icono-tecno.jpg';}"
+      />
+      <span>Tecno Max Solutions · San Felipe, Yaracuy · © 2026</span>
+    </footer>
+  </div>
+
+  <script>
+    const PRECIO_INDIVIDUAL = 18;   // 1 a 4 unidades
+    const PRECIO_PACK_MEDIO = 16;   // 5 a 14 unidades
+    const PRECIO_LOTE_GRANDE = 14;  // 15 o más unidades
+    const TELEFONO_WA = "584126791707";
+
+    const inputCliente = document.getElementById("cliente");
+    const inputCantidad = document.getElementById("cantidad");
+    const checksExtras = document.querySelectorAll(".extra");
+
+    function obtenerTarifa(cant) {
+      if (cant >= 15) return { unit: PRECIO_LOTE_GRANDE, label: "Lote / Pack (15+ und.)" };
+      if (cant >= 5)  return { unit: PRECIO_PACK_MEDIO, label: "Pack emprendedor (5–14 und.)" };
+      return { unit: PRECIO_INDIVIDUAL, label: "Individual (1–4 und.)" };
+    }
+
+    function calcular() {
+      const cliente = (inputCliente.value || "Cliente").trim();
+      const cant = Math.max(1, parseInt(inputCantidad.value, 10) || 1);
+      inputCantidad.value = cant;
+
+      const tarifa = obtenerTarifa(cant);
+      const subUnidades = cant * tarifa.unit;
+
+      let subExtras = 0;
+      const extrasElegidos = [];
+      checksExtras.forEach((chk) => {
+        if (chk.checked) {
+          const p = parseFloat(chk.dataset.price) || 0;
+          subExtras += p;
+          extrasElegidos.push(`${chk.dataset.name} ($${p.toFixed(2)})`);
+        }
+      });
+
+      const total = subUnidades + subExtras;
+
+      document.getElementById("tramoTexto").textContent = tarifa.label;
+      document.getElementById("precioUnitTexto").textContent = `$${tarifa.unit.toFixed(2)}`;
+      document.getElementById("subtotalUnidadesTexto").textContent = `${cant} × $${tarifa.unit.toFixed(2)} = $${subUnidades.toFixed(2)}`;
+      document.getElementById("extrasTexto").textContent = `$${subExtras.toFixed(2)}`;
+      document.getElementById("totalTexto").textContent = `$${total.toFixed(2)}`;
+
+      const lineas = [
+        "Hola Tecno Max Solutions, quiero cotizar:",
+        `• Cliente/Proyecto: ${cliente}`,
+        `• Dispositivos NFC + QR + Micrositio WhatsApp: ${cant} und. (${tarifa.label}) -> $${subUnidades.toFixed(2)}`,
+        `• Extras: ${extrasElegidos.length ? extrasElegidos.join(", ") : "Ninguno"} ($${subExtras.toFixed(2)})`,
+        `• Total estimado: $${total.toFixed(2)}`
+      ];
+
+      document.getElementById("btnWhatsApp").href =
+        `https://wa.me/${TELEFONO_WA}?text=${encodeURIComponent(lineas.join("\n"))}`;
+    }
+
+    document.getElementById("btnLimpiar").addEventListener("click", () => {
+      inputCliente.value = "";
+      inputCantidad.value = 1;
+      checksExtras.forEach((chk) => {
+        chk.checked = false;
+      });
+      calcular();
+      inputCliente.focus();
+    });
+
+    document.getElementById("btnPDF").addEventListener("click", () => {
+      const cliente = (inputCliente.value || "Cliente").trim().replace(/\s+/g, "_");
+      const tituloOriginal = document.title;
+      document.title = `Cotizacion_${cliente}_Tecno_Max_Solutions`;
+      window.print();
+      document.title = tituloOriginal;
+    });
+
+    inputCliente.addEventListener("input", calcular);
+    inputCantidad.addEventListener("input", calcular);
+    checksExtras.forEach((chk) => chk.addEventListener("change", calcular));
+    calcular();
+  </script>
+</body>
+</html>
