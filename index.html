@@ -68,7 +68,7 @@
       text-align: center;
     }
 
-   .logo-frame {
+    .logo-frame {
       width: 124px;
       height: 124px;
       margin: 0 auto 16px;
@@ -157,6 +157,28 @@
 
     .btn-primary:hover {
       background: #1e293b;
+      transform: translateY(-1px);
+    }
+
+    .btn-quote {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 14px;
+      background: var(--accent-blue);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.18s ease, background 0.18s ease;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.22);
+    }
+
+    .btn-quote:hover {
+      background: #1e40af;
       transform: translateY(-1px);
     }
 
@@ -470,6 +492,16 @@
           class="btn-primary"
         >
           <span>Solicitar el mío por WhatsApp</span>
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <a
+          href="https://maxdelsson.github.io/tecno-max-solutions/COTIZADOR%20NFC/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-quote"
+        >
+          <span>Cotizar NFC + QR al instante</span>
           <span aria-hidden="true">→</span>
         </a>
 
