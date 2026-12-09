@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luz y Paz San Felipe</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-page: #0b0b0c;
+      --bg-panel: #141416;
+      --bg-row: #1b1b1e;
+      --bg-row-hover: #232328;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: clamp(18px, 4vw, 36px) 14px 28px;
+      line-height: 1.45;
+    }
+
+    .page-wrap {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 900px) {
+      .page-wrap {
+        max-width: 680px;
+      }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: clamp(22px, 4vw, 32px) clamp(18px, 4vw, 28px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero {
+      text-align: center;
+    }
+
+    .logo-circle {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .welcome-script {
+      font-family: "Alex Brush", cursive;
+      font-size: clamp(2.1rem, 5vw, 2.6rem);
+      color: #ffffff;
+      line-height: 1.05;
+      margin-bottom: 2px;
+    }
+
+    .church-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.85rem, 4.5vw, 2.35rem);
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.01em;
+      line-height: 1.15;
+    }
+
+    .hero-desc {
+      max-width: 420px;
+      margin: 10px auto 22px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-primary-light {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 14px;
+      background: #ffffff;
+      color: #111113;
+      font-weight: 700;
+      font-size: 0.96rem;
+      text-decoration: none;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-primary-light:hover {
+      background: #ececef;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary-dark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: var(--bg-row);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.93rem;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-secondary-dark:hover {
+      background: var(--bg-row-hover);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-first-time {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(255, 255, 255, 0.24);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-first-time:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-first-time span.tag {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .rows-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: var(--bg-row);
+      border: 1px solid var(--border-subtle);
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    a.info-row:hover {
+      background: var(--bg-row-hover);
+      border-color: var(--border-strong);
+    }
+
+    .row-left {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .row-right {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-align: right;
+    }
+
+    .row-link-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .row-arrow {
+      color: var(--text-primary);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .zones-drawer {
+      display: none;
+      margin-top: 10px;
+      padding: 14px;
+      border-radius: 14px;
+      background: #101012;
+      border: 1px solid var(--border-strong);
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .zones-drawer.open {
+      display: flex;
+    }
+
+    .zone-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--bg-row);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+
+    .zone-link:hover {
+      background: var(--bg-row-hover);
+    }
+
+    .zone-link strong {
+      color: #ffffff;
+    }
+
+    .zone-link span {
+      color: #6ee79a;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .site-footer {
+      text-align: center;
+      padding-top: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+
+    .footer-brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 2px;
+    }
+
+    .footer-copy {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <section class="panel hero">
+      <div class="logo-circle">
+        <img
+          src="logo.png"
+          alt="Logo Luz y Paz San Felipe"
+          onerror="if(!this.dataset.f){this.dataset.f='1';this.src='logo.jpg';}else if(this.dataset.f==='1'){this.dataset.f='2';this.src='logo.webp';}"
+        />
+      </div>
+
+      <p class="welcome-script">Bienvenidos</p>
+      <h1 class="church-name">Luz y Paz San Felipe</h1>
+      <p class="hero-desc">
+        Conéctate con nuestra comunidad, consulta nuestros horarios o ubícate con nosotros.
+      </p>
+
+      <div class="actions-stack">
+        <a
+          href="https://wa.me/584245021548?text=Hola%2C%20bendiciones.%20Me%20comunico%20desde%20Luz%20y%20Paz%20San%20Felipe"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary-light"
+        >
+          <span>Escribir por WhatsApp</span>
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <button type="button" id="btnZonas" class="btn-secondary-dark">
+          Ubicar Casa de Oración por zona
+        </button>
+
+        <div id="panelZonas" class="zones-drawer" aria-label="Zonas de Casa de Oración">
+          <a href="https://wa.me/584120000001?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Casa%20de%20Oraci%C3%B3n%20Zona%201" target="_blank" rel="noopener noreferrer" class="zone-link">
+            <strong>Zona 1</strong>
+            <span>WhatsApp →</span>
+          </a>
+          <a href="https://wa.me/584120000002?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Casa%20de%20Oraci%C3%B3n%20Zona%202" target="_blank" rel="noopener noreferrer" class="zone-link">
+            <strong>Zona 2</strong>
+            <span>WhatsApp →</span>
+          </a>
+          <a href="https://wa.me/584120000003?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Casa%20de%20Oraci%C3%B3n%20Zona%203" target="_blank" rel="noopener noreferrer" class="zone-link">
+            <strong>Zona 3</strong>
+            <span>WhatsApp →</span>
+          </a>
+          <a href="https://wa.me/584120000004?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Casa%20de%20Oraci%C3%B3n%20Zona%204" target="_blank" rel="noopener noreferrer" class="zone-link">
+            <strong>Zona 4</strong>
+            <span>WhatsApp →</span>
+          </a>
+        </div>
+
+        <a
+          href="PEGA_AQUI_EL_ENLACE_DE_TU_GOOGLE_FORM"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-first-time"
+        >
+          <span>¿Primera vez en la iglesia? Pulsa aquí</span>
+          <span class="tag">Registro →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="sec-servicios">
+      <h2 id="sec-servicios" class="section-label">Servicios y reuniones</h2>
+      <div class="rows-list">
+        <div class="info-row">
+          <span class="row-left">Celebración a Dios</span>
+          <strong class="row-right">Domingos · 10:30 a. m.</strong>
+        </div>
+        <div class="info-row">
+          <span class="row-left">Discipulados</span>
+          <strong class="row-right">Miércoles · 06:00 p. m.</strong>
+        </div>
+        <div class="info-row">
+          <span class="row-left">Casa de Oración</span>
+          <strong class="row-right">4 zonas disponibles</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="sec-direccion">
+      <h2 id="sec-direccion" class="section-label">Dirección y redes</h2>
+      <div class="rows-list">
+        <div class="info-row">
+          <span class="row-left">Dirección</span>
+          <strong class="row-right">Av. Cartagena, Calle 33, San Felipe</strong>
+        </div>
+
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=10.329425,-68.752692"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="info-row"
+        >
+          <span class="row-link-title">Ver dirección en Google Maps</span>
+          <span class="row-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a
+          href="https://instagram.com/luzypazsanfelipe"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="info-row"
+        >
+          <span class="row-link-title">Redes sociales · @luzypazsanfelipe</span>
+          <span class="row-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>Luz y Paz San Felipe</span>
+      <a href="../index.html" class="footer-brand">
+        <span>Impulsado por</span>
+        <img
+          src="icono-tecno.png"
+          alt="Tecno Max Solutions"
+          onerror="if(!this.dataset.f){this.dataset.f='1';this.src='icono-tecno.jpg';}else if(this.dataset.f==='1'){this.dataset.f='2';this.src='icono-tecno.webp';}"
+        />
+        <span>Tecno Max Solutions</span>
+      </a>
+      <p class="footer-copy">© 2026 Tecno Max Solutions · Todos los derechos reservados</p>
+    </footer>
+  </div>
+
+  <script>
+    const btnZonas = document.getElementById("btnZonas");
+    const panelZonas = document.getElementById("panelZonas");
+    if (btnZonas && panelZonas) {
+      btnZonas.addEventListener("click", () => {
+        panelZonas.classList.toggle("open");
+      });
+    }
+  </script>
+</body>
+</html>
